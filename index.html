@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enixe Sports | Performance Esportiva</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        enixe: {
+                            bg: '#FFFFFF',
+                            surface: '#F8FAFC',
+                            card: '#F1F5F9',
+                            dark: '#0F172A',
+                            muted: '#64748B',
+                            blue: '#0066FF',
+                            blueHover: '#0052CC',
+                            cyan: '#00D2FF',
+                            softBlue: '#EFF6FF'
+                        }
+                    },
+                    fontFamily: {
+                        logo: ['Montserrat', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Adriana Logo Styling */
+        .logo-adriana {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            color: #000000;
+        }
+
+        /* Subtle scrollbar design */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #000000;
+        }
+
+        /* Hide scrollbar for category tabs slider */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Category text tab active underline indicator */
+        .cat-tab-text {
+            position: relative;
+            padding-bottom: 6px;
+            color: #64748B;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.2s ease;
+        }
+        .cat-tab-text:hover {
+            color: #000000;
+        }
+        .cat-tab-text.active {
+            color: #000000;
+            font-weight: 900;
+        }
+        .cat-tab-text.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #000000;
+            border-radius: 99px;
+        }
+
+        /* Smooth floating animation for hero product */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(-1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-black selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR CAROUSEL -->
+    <div class="bg-black text-white text-xs font-semibold py-2 px-4 text-center tracking-wider uppercase relative">
+        <div id="announcementText" class="transition-opacity duration-300">
+            ⚡ Frete Grátis em compras acima de R$ 299,00 para todo o Brasil
+        </div>
+    </div>
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Official Enixe Sports Image Logo -->
+                <a href="#" onclick="filterCategory('todos'); return false;" class="transition-opacity hover:opacity-90 flex items-center py-2 select-none" title="Enixe Sports">
+                    <img src="Imagem/logoenixe.png" alt="Enixe Sports Logo" class="h-15 sm:h-20 ml-15 w-auto object-contain max-w-[200px]" onerror="this.onerror=null; this.src='file:///C:/Users/Ana%20Paula/Downloads/I%20(1).png';">
+                <div class="bg-white text-black text-xs font-semibold py-1 px-1,5 text-center tracking-wider uppercase relative"> A montanha é sua. A vitória é diária. </div>
+                </a>
+
+                <!-- Desktop Sports Categories Nav (UPDATED WITH HOVER EFFECT) -->
+                <nav class="hidden lg:flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+                    <button onclick="filterCategory('futebol')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Futebol</button>
+                    <button onclick="filterCategory('futsal')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Futsal</button>
+                    <button onclick="filterCategory('volei')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Vôlei</button>
+                    <button onclick="filterCategory('basquete')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Basquete</button>
+                    <button onclick="filterCategory('corrida')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Corrida</button>
+                    <button onclick="filterCategory('natacao')" class="nav-btn px-4 py-2 rounded-full text-slate-700 hover:bg-black hover:text-white transition-all duration-300 relative">Natação</button>
+                    <button onclick="filterCategory('lancamentos')" class="px-4 py-2 rounded-full text-black font-extrabold hover:bg-black hover:text-white transition-all duration-300">Lançamentos</button>
+                </nav>
+
+                <!-- Search & Interactive Icons -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    
+                    <!-- Search Input -->
+                    <div class="relative hidden sm:block w-44 md:w-56">
+                        <input type="text" id="searchInput" oninput="handleSearch('searchInput')" placeholder="Buscar chuteiras, bolas..." class="w-full bg-slate-100 text-xs text-slate-900 pl-9 pr-4 py-2.5 rounded-full border-0 focus:ring-2 focus:ring-black transition-all placeholder-slate-400 outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+                    </div>
+
+                    <!-- User Account / CPF Login Toggle -->
+                    <button onclick="toggleAuthModal()" class="relative p-2.5 text-slate-800 hover:text-black hover:bg-slate-100 rounded-full transition-all" title="Minha Conta">
+                        <i class="fa-regular fa-user text-lg"></i>
+                        <span id="userPointsBadge" class="absolute -top-1 -right-1 bg-emerald-500 text-white text-[9px] font-bold rounded-full px-1.5 h-4 flex items-center justify-center hidden"></span>
+                    </button>
+
+                    <!-- Wishlist Toggle -->
+                    <button onclick="toggleWishlistModal()" class="relative p-2.5 text-slate-800 hover:text-black hover:bg-slate-100 rounded-full transition-all" title="Favoritos">
+                        <i class="fa-regular fa-heart text-lg"></i>
+                        <span id="wishlistCount" class="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Shopping Cart Trigger -->
+                    <button onclick="toggleCartDrawer()" class="relative p-2.5 bg-black hover:bg-slate-800 text-white rounded-full transition-all shadow-md flex items-center justify-center" title="Carrinho">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span id="cartBadge" class="absolute -top-1 -right-1 bg-white text-black font-black text-[10px] rounded-full w-5 h-5 flex items-center justify-center border-2 border-black">0</span>
+                    </button>
+
+                    <!-- Mobile Navigation Menu Toggle -->
+                    <button onclick="toggleMobileNav()" class="lg:hidden p-2 text-slate-800 hover:text-black">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobileNav" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3">
+            <div class="mb-3">
+                <input type="text" id="mobileSearchInput" oninput="handleSearch('mobileSearchInput')" placeholder="Buscar produtos..." class="w-full bg-slate-100 text-sm text-slate-900 pl-9 pr-4 py-2 rounded-xl border-0 focus:ring-2 focus:ring-black">
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold uppercase">
+                <button onclick="filterCategory('futebol'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Futebol</button>
+                <button onclick="filterCategory('futsal'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Futsal</button>
+                <button onclick="filterCategory('volei'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Vôlei</button>
+                <button onclick="filterCategory('basquete'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Basquete</button>
+                <button onclick="filterCategory('corrida'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Corrida</button>
+                <button onclick="filterCategory('natacao'); toggleMobileNav()" class="p-3 bg-slate-50 rounded-xl text-left text-slate-700 hover:text-white hover:bg-black transition-all">Natação</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BANNER SECTION -->
+    <section class="relative bg-gradient-to-b from-slate-50 via-white to-slate-50 py-12 lg:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-slate-100 text-black">
+                        <i class="fa-solid fa-bolt text-xs"></i> Alta Performance 2026
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl font-black uppercase tracking-tight leading-none text-black italic">
+                        SUPERAR O IMPOSSÍVEL <br>
+                        <span class="text-black underline decoration-slate-300 underline-offset-8">A CADA MOVIMENTO</span>
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Chuteiras, tênis e acessórios com tecnologia de engenharia esportiva de ponta. Inspecionados para o atleta que nunca desiste da sua própria jornada.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="scrollToProducts()" class="w-full sm:w-auto px-8 py-4 bg-black hover:bg-slate-800 text-white font-bold uppercase tracking-wider rounded-full shadow-lg transition-all flex items-center justify-center gap-3 group">
+                            <span>Ver Coleção</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="filterCategory('lancamentos')" class="w-full sm:w-auto px-8 py-4 bg-slate-100 hover:bg-slate-200 text-black font-bold uppercase tracking-wider rounded-full transition-all">
+                            Lançamentos Exclusivos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Product Card Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative bg-white rounded-3xl p-6 shadow-xl border border-slate-100 animate-float">
+                        <span class="absolute top-4 left-4 bg-black text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">Destaque</span>
+                        <div> <img src="Imagem/enixeeclipse.webp" alt="Enixe Eclipse"></div> 
+                        <div class="mt-5 flex justify-between items-end">
+                            <div>
+                                <span class="text-xs text-slate-500 font-bold tracking-widest uppercase">Futebol / Campo</span>
+                                <h3 id="heroTitle" class="text-lg font-black uppercase text-black">Chuteira Enixe Predator Pro</h3>
+                                <p class="text-xs text-slate-500">Grip de alta precisão Enixe AirFlow</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 line-through block">R$ 899,90</span>
+                                <div class="text-xl font-black text-black">R$ 699,90</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN PRODUCT CATALOG SECTION -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
+        
+        <!-- Section Title & Category Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6 border-b border-slate-100 pb-6">
+            <div>
+                <span class="text-slate-400 font-bold text-xs uppercase tracking-widest">Catálogo Oficial</span>
+                <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-black">Categorias Esportivas</h2>
+            </div>
+            
+            <!-- Category Tabs Navigation (TEXT ONLY) -->
+            <div class="flex items-center space-x-6 overflow-x-auto no-scrollbar py-2">
+                <button onclick="filterCategory('todos')" class="cat-tab-text text-xs active" data-category="todos">
+                    Todos
+                </button>
+                <button onclick="filterCategory('futebol')" class="cat-tab-text text-xs" data-category="futebol">
+                    Futebol
+                </button>
+                <button onclick="filterCategory('futsal')" class="cat-tab-text text-xs" data-category="futsal">
+                    Futsal
+                </button>
+                <button onclick="filterCategory('volei')" class="cat-tab-text text-xs" data-category="volei">
+                    Vôlei
+                </button>
+                <button onclick="filterCategory('basquete')" class="cat-tab-text text-xs" data-category="basquete">
+                    Basquete
+                </button>
+                <button onclick="filterCategory('corrida')" class="cat-tab-text text-xs" data-category="corrida">
+                    Corrida
+                </button>
+                <button onclick="filterCategory('natacao')" class="cat-tab-text text-xs" data-category="natacao">
+                    Natação
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Controls (Price Slider) -->
+        <div class="mb-8 p-4 bg-slate-50 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold">
+            <div class="flex items-center gap-3">
+                <span class="text-slate-500 uppercase font-bold">Filtrar por Preço Máximo:</span>
+                <input type="range" id="priceRange" min="100" max="1500" step="50" value="1500" oninput="handlePriceFilter()" class="accent-black cursor-pointer">
+                <span id="priceValue" class="font-extrabold text-black text-sm">R$ 1.500,00</span>
+            </div>
+            <div class="text-slate-500">
+                Exibindo <span id="productCount" class="font-bold text-black">0</span> produtos
+            </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Products injected by JS -->
+        </div>
+
+        <!-- Empty Results Message -->
+        <div id="noProductsFound" class="hidden text-center py-20 space-y-4">
+            <i class="fa-solid fa-box-open text-6xl text-slate-300"></i>
+            <h3 class="text-xl font-bold text-black">Nenhum produto encontrado</h3>
+            <p class="text-slate-500 text-sm">Tente ajustar seus filtros ou pesquise por outro termo.</p>
+            <button onclick="resetFilters()" class="px-6 py-3 bg-black text-white font-bold uppercase text-xs rounded-full hover:bg-slate-800 transition-all">Restaurar Filtros</button>
+        </div>
+    </main>
+
+    <!-- BRAND HIGHLIGHTS & ADVANTAGES -->
+    <section class="my-16 bg-slate-50 py-16 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="p-8 bg-white rounded-3xl shadow-xs text-center md:text-left space-y-3">
+                    <div class="w-12 h-12 bg-slate-100 text-black rounded-2xl flex items-center justify-center text-xl mx-auto md:mx-0">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h4 class="text-lg font-black uppercase text-black">Entrega Expressa</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Envio rápido para todo o Brasil com rastreamento detalhado em tempo real.</p>
+                </div>
+
+                <div class="p-8 bg-white rounded-3xl shadow-xs text-center md:text-left space-y-3">
+                    <div class="w-12 h-12 bg-slate-100 text-black rounded-2xl flex items-center justify-center text-xl mx-auto md:mx-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-lg font-black uppercase text-black">Garantia Enixe Pro</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Produtos 100% originais com garantia estendida e troca sem complicação.</p>
+                </div>
+
+                <div class="p-8 bg-white rounded-3xl shadow-xs text-center md:text-left space-y-3">
+                    <div class="w-12 h-12 bg-slate-100 text-black rounded-2xl flex items-center justify-center text-xl mx-auto md:mx-0">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h4 class="text-lg font-black uppercase text-black">Até 10x sem Juros</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Parcele no cartão de crédito ou garanta 5% de desconto extra via Pix.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- USER AUTHENTICATION & REWARDS MODAL -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 relative shadow-2xl">
+            <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-black text-2xl p-2 z-10">&times;</button>
+            
+            <!-- Login State -->
+            <div id="loginState" class="space-y-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-slate-100 text-black rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <h3 class="text-xl font-black uppercase text-black">Acessar Conta</h3>
+                    <p class="text-xs text-slate-500 mt-2">Faça login com seu CPF para consultar seus pontos de reciclagem e resgatar descontos.</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Seu CPF</label>
+                        <input type="text" id="cpfInput" placeholder="000.000.000-00" oninput="maskCPF(this)" maxlength="14" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-black outline-none font-medium text-center tracking-wider" required>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-black hover:bg-slate-800 text-white font-bold uppercase rounded-xl text-xs shadow-md transition-all">Entrar</button>
+                </form>
+            </div>
+
+            <!-- Logged In / Points State -->
+            <div id="accountState" class="hidden space-y-6">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-lg font-black uppercase text-black">Bem-vindo, <br><span class="text-emerald-600">Eco-Atleta</span></h3>
+                    <p class="text-xs text-slate-500 mt-2">Acompanhe seu saldo de pontos gerados através do nosso programa de reciclagem de resíduos.</p>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center">
+                    <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Seu Saldo Atual</span>
+                    <div class="text-3xl font-black text-black">2.450 <span class="text-sm font-bold text-slate-500">Pts</span></div>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-[10px] text-slate-500 text-center font-medium">Use seus pontos no carrinho de compras. (Ex: 100 Pts = R$ 1,00)</p>
+                    <button onclick="toggleAuthModal()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-black font-bold uppercase rounded-xl text-xs transition-all">Continuar</button>
+                    <button onclick="handleLogout()" class="w-full py-2 bg-transparent text-slate-500 hover:text-black font-bold uppercase rounded-xl text-xs transition-all">Sair da Conta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK VIEW PRODUCT MODAL -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-slate-400 hover:text-black text-2xl p-2 z-10">&times;</button>
+            <div id="modalContent" class="grid md:grid-cols-2 gap-8 items-center">
+                <!-- Dynamically loaded in JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOPPING CART SLIDE-OUT DRAWER -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none">
+        <div id="cartBackdrop" onclick="toggleCartDrawer()" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+        
+        <div id="cartPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out pointer-events-auto flex flex-col">
+            
+            <!-- Cart Header -->
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bag-shopping text-black text-xl"></i>
+                    <h3 class="font-extrabold text-lg uppercase tracking-wider text-black">Seu Carrinho</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-black p-2">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items Container -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Coupon, Points & Checkout Summary -->
+            <div class="p-6 border-t border-slate-100 bg-slate-50 space-y-4">
+                
+                <!-- Use Points Section (Only visible if logged in) -->
+                <div id="pointsCheckoutSection" class="hidden bg-emerald-50 border border-emerald-100 p-3 rounded-xl flex items-center justify-between gap-3">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase text-emerald-600">Pontos de Reciclagem</span>
+                        <span class="text-xs font-bold text-black" id="availablePointsCheckout">2.450 Pts disponíveis</span>
+                    </div>
+                    <button onclick="applyPointsDiscount()" id="btnApplyPoints" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] uppercase px-3 py-2 rounded-lg transition-all">Usar Máx</button>
+                </div>
+
+                <!-- Coupon Section -->
+                <div class="flex gap-2">
+                    <input type="text" id="couponInput" placeholder="Cupom (ex: ENIXE10)" class="bg-white text-xs px-3 py-2.5 rounded-xl border border-slate-200 flex-1 uppercase focus:ring-2 focus:ring-black outline-none">
+                    <button onclick="applyCoupon()" class="bg-black text-white hover:bg-slate-800 font-bold text-xs uppercase px-4 py-2.5 rounded-xl transition-all">Aplicar</button>
+                </div>
+                <div id="couponStatus" class="text-[11px] font-bold hidden"></div>
+
+                <!-- Totals -->
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between text-slate-500">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal" class="font-bold text-slate-700">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-500" id="discountRow" style="display: none;">
+                        <span>Desconto</span>
+                        <span id="cartDiscount" class="font-bold text-emerald-600">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-slate-500">
+                        <span>Frete</span>
+                        <span id="cartShipping" class="font-bold text-black">Grátis</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-black pt-2 border-t border-slate-200">
+                        <span>TOTAL</span>
+                        <span id="cartTotal" class="text-black">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button onclick="checkoutSimulator()" class="w-full py-4 bg-black hover:bg-slate-800 text-white font-bold uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>Finalizar Compra</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlistModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 relative shadow-2xl">
+            <button onclick="toggleWishlistModal()" class="absolute top-4 right-4 text-slate-400 hover:text-black text-xl">&times;</button>
+            <h3 class="text-xl font-black uppercase mb-4 flex items-center gap-2 text-black">
+                <i class="fa-solid fa-heart text-black"></i> Lista de Desejos
+            </h3>
+            <div id="wishlistContainer" class="max-h-96 overflow-y-auto space-y-3">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT SUCCESS MODAL SIMULATION -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center space-y-6 shadow-2xl">
+            <div class="w-20 h-20 bg-slate-100 text-black rounded-full flex items-center justify-center text-4xl mx-auto">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-2xl font-black uppercase text-black">Pedido Confirmado!</h3>
+                <p class="text-xs text-slate-500">Sua compra foi realizada com sucesso na <strong>Enixe Sports</strong>.</p>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl text-xs text-slate-600 font-mono text-left space-y-1">
+                <div>Código: #EX-2026-1628</div>
+                <div>Status: Pagamento Aprovado</div>
+                <div>Prazo: 3 meses</div>
+            </div>
+            <button onclick="closeCheckoutModal()" class="w-full py-3.5 bg-black hover:bg-slate-800 text-white font-bold uppercase rounded-xl text-xs shadow-md">Continuar Comprando</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 text-xs pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Footer Logo Container -->
+                    <a href="#" class="inline-block py-1" title="Enixe Sports">
+                        <div class="p-2.5 rounded-4x2 inline-block shadow-sm">
+                            <img src="Imagem/logoenixefundopreto.png" alt="Enixe Sports Logo" class="h-18 sm:h-20 w-auto object-contain max-w-[360px]" onerror="this.onerror=null; this.src='file:///C:/Users/Ana%20Paula/Downloads/I%20(1).png';">
+                        </div>
+                    </a>
+                    <p class="text-slate-400 leading-relaxed max-w-sm">
+                        Referência em equipamentos de alta performance. Engenharia esportiva para transformar sua superação diária em vitória.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-white hover:text-black transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-white hover:text-black transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center hover:bg-white hover:text-black transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold uppercase tracking-wider">Modalidades</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="filterCategory('futebol')" class="hover:text-white transition-colors">Futebol de Campo</a></li>
+                        <li><a href="#" onclick="filterCategory('futsal')" class="hover:text-white transition-colors">Futsal & Indoor</a></li>
+                        <li><a href="#" onclick="filterCategory('basquete')" class="hover:text-white transition-colors">Basquete Pro</a></li>
+                        <li><a href="#" onclick="filterCategory('corrida')" class="hover:text-white transition-colors">Corrida de Rua</a></li>
+                        <li><a href="#" onclick="filterCategory('natacao')" class="hover:text-white transition-colors">Natação Performance</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold uppercase tracking-wider">Suporte</h5>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Atendimento ao Cliente</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Trocas e Devoluções</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Política de Frete</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tabela de Medidas</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h5 class="text-white font-bold uppercase tracking-wider">Newsletter</h5>
+                    <p class="text-slate-400">Inscreva-se para receber novidades e descontos.</p>
+                    <div class="space-y-2">
+                        <input type="email" placeholder="Seu e-mail" class="w-full bg-slate-800 border-0 rounded-xl px-3.5 py-2.5 text-white text-xs focus:ring-2 focus:ring-white outline-none">
+                        <button class="w-full py-2.5 bg-white text-black hover:bg-slate-200 font-bold uppercase rounded-xl transition-all">Cadastrar</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-500">
+                <p>&copy; 2026 Enixe Sports Ltda. Todos os direitos reservados.</p>
+                <div class="flex items-center space-x-4 text-lg">
+                    <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
+                    <i class="fa-solid fa-pix hover:text-emerald-400 transition-colors"></i>
+                    <i class="fa-solid fa-barcode hover:text-white transition-colors"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // PRODUCT DATABASE (NO CHANGES)
+        const products = [
+            {
+                id: 1,
+                name: "Chuteira Enixe Eclipse Constantia 3",
+                category: "futebol",
+                price: 699.90,
+                oldPrice: 899.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixeeclipse.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Chuteira com alta durabilidade e totalmente equilibrada em todos os aspectos."
+            },
+            {
+                id: 2,
+                name: "Bola Oficial Champions League",
+                category: "futebol",
+                price: 189.90,
+                oldPrice: 229.90,
+                rating: 4.8,
+                badge: "Revenda",
+                isNew: false,
+                image: "https://images.unsplash.com/photo-1614632537190-23e4146777db?auto=format&fit=crop&w=600&q=80",
+                sizes: ["Tamanho Único"],
+                description: "Bola selada termicamente, sem costuras aparentes. Alta estabilidade aerodinâmica em trajetórias de alta velocidade."
+            },
+            {
+                id: 3,
+                name: "Enixe Kinetic Pro 5 Grip Control",
+                category: "futsal",
+                price: 349.90,
+                oldPrice: 429.90,
+                rating: 4.7,
+                badge: "Lançamento",
+                isNew: true,
+                image: "Imagem/enixekineticpro5.webp",
+                sizes: ["37", "38", "39", "40", "41", "42"],
+                description: "Projetado para máxima aderência em quadras lisas. Solado de borracha especial non-marking que preserva a quadra."
+            },
+            {
+                id: 4,
+                name: "Enixe Gravity Ascent",
+                category: "basquete",
+                price: 599.90,
+                oldPrice: 749.90,
+                rating: 5.0,
+                badge: "Pro Series",
+                isNew: true,
+                image: "Imagem/enixegravityascent.webp",
+                sizes: ["39", "40", "41", "42", "43", "44"],
+                description: "Cano alto acolchoado para estabilidade do tornozelo em saltos e aterragens. Amortecimento de resposta rápida."
+            },
+            {
+                id: 5,
+                name: "Munich Continental 978",
+                category: "futsal",
+                price: 599.90,
+                oldPrice: 849.90,
+                rating: 5.0,
+                badge: "Revenda",
+                isNew: false,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiPacDRh8d_pjGxqkXz9X8DZNAuDBf5bcRO0VZohHDUCVX85u4z7zQJgQ&s=10",
+                sizes: ["39", "40", "41", "42", "43", "44"],
+                description: "Couro premium, conforto impecável, controle preciso e máxima durabilidade na quadra."
+            },
+            {
+                id: 6,
+                name: "Regata Basquete Enixe All-Star",
+                category: "basquete",
+                price: 139.90,
+                oldPrice: 179.90,
+                rating: 4.6,
+                badge: null,
+                isNew: true,
+                image: "Imagem/camisaenixe.webp",
+                sizes: ["P", "M", "G", "GG"],
+                description: "Tecido DryFit ultrarespirável que dissipa o suor rapidamente durante treinos e partidas de alta intensidade."
+            },
+            {
+                id: 7,
+                name: "Tênis de Corrida Enixe Carbon Speed",
+                category: "corrida",
+                price: 849.90,
+                oldPrice: 1099.90,
+                rating: 4.9,
+                badge: "Placa Carbono",
+                isNew: true,
+                image: "Imagem/tenisenixe.webp",
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Tênis de maratona com placa de propulsão em fibra de carbono integrada e entressola de espuma responsiva."
+            },
+            {
+                id: 8,
+                name: "Joelheira Vôlei Profissional Enixe Impact",
+                category: "volei",
+                price: 119.90,
+                oldPrice: 149.90,
+                rating: 4.8,
+                badge: "Proteção Top",
+                isNew: false,
+                image: "Imagem/joelheiraenixe.webp",
+                sizes: ["P", "M", "G"],
+                description: "Proteção anatômica moldada em EVA de alta densidade contra impactos severos no piso da quadra."
+            },
+            {
+                id: 9,
+                name: "Óculos Natação Enixe Hydro Vision Pro",
+                category: "natacao",
+                price: 129.90,
+                oldPrice: 169.90,
+                rating: 4.9,
+                badge: "Anti-Embaçante",
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=600&q=80",
+                sizes: ["Ajustável"],
+                description: "Lentes espelhadas hidrográficas com película antineblina permanente e tiras de silicone de ajuste rápido."
+            },
+            {
+                id: 10,
+                name: "Smartwatch Enixe Forerunner Ultra",
+                category: "corrida",
+                price: 1199.90,
+                oldPrice: 1499.90,
+                rating: 4.9,
+                badge: "Tecnologia",
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+                sizes: ["Único"],
+                description: "Monitoramento por GPS de dupla frequência, VO2 Max em tempo real e bateria para 15 dias de treino ininterrupto."
+            },
+            {
+                id: 11,
+                name: "Traje de Natação Enixe Fastskin Pro",
+                category: "natacao",
+                price: 899.90,
+                oldPrice: 1150.00,
+                rating: 4.8,
+                badge: "Competição",
+                isNew: true,
+                image: "https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=600&q=80",
+                sizes: ["P", "M", "G"],
+                description: "Traje de compressão hidrodinâmica avançada. Reduz o arrasto na água em até 15%, ideal para competições de alto nível."
+            },
+            {
+                id: 12,
+                name: "Bola de Basquete Enixe",
+                category: "basquete",
+                price: 299.90,
+                rating: 4.8,
+                isNew: false,
+                image: "Imagem/bolabasqueteenixe.webp",
+                sizes: ["Tamanho Único"],
+                description: "Domine o ritmo do jogo com a bola oficial da Enixe. Textura profissional de alto grip, canaletas profundas para controle absoluto e durabilidade feita para quem não para de treinar."
+            },
+            {
+                id: 13,
+                name: "Bola Oficial Enixe Evolution Pro",
+                category: "futsal",
+                price: 349.90,
+                rating: 5.0,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/bolasisifo5.webp",
+                sizes: ["Tamanho Único"],
+                description: "Microfibra premium que oferece aderência inigualável mesmo com as mãos suadas. Aprovada para ligas profissionais."
+            },
+            {
+                id: 14,
+                name: "Chuteira Enixe Eclipse Speed 7",
+                category: "futebol",
+                price: 579.90,
+                oldPrice: 799.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixeeclipsespeed.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Chuteira com travas laminadas de alta tração para gramados naturais. Cabedal ultraleve com tecnologia Enixe AirFlow."
+            },
+            {
+                id: 15,
+                name: "Chuteira Enixe Eclipse Constantia 4",
+                category: "futebol",
+                price: 799.90,
+                oldPrice: 949.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixeeclipsecontrol.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Chuteira com travas laminadas de alta tração para gramados naturais. Cabedal ultraleve com tecnologia Enixe AirFlow."
+            },
+            {
+                id: 16,
+                name: "Enixe Kinetic Court Pro",
+                category: "futsal",
+                price: 799.90,
+                oldPrice: 899.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixekineticpro.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Chuteira com travas laminadas de alta tração para gramados naturais. Cabedal ultraleve com tecnologia Enixe AirFlow."
+            },
+            {
+                id: 17,
+                name: "Enixe Indoor Kinetic",
+                category: "futsal",
+                price: 499.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixeindoorkinetic.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Chuteira com travas laminadas de alta tração para gramados naturais. Cabedal ultraleve com tecnologia Enixe AirFlow."
+            },
+            {
+                id: 18,
+                name: "Enixe Gravity Apex",
+                category: "basquete",
+                price: 499.90,
+                rating: 4.9,
+                badge: "Oficial",
+                isNew: true,
+                image: "Imagem/enixegravityapex.webp", 
+                sizes: ["38", "39", "40", "41", "42"],
+                description: "Máxima tecnologia de resposta, suporte no tornozelo e suporte reforçado."
+            },
+            {
+                id: 19,
+                name: "Enixe Gravity Shift",
+                category: "basquete",
+                price: 349.90,
+                rating: 4.8,
+                isNew: true,
+                image: "Imagem/enixegravityshift.webp",
+                sizes:  ["40", "41", "42", "43", "44" ],
+                description: "Leveza, corte de direção rápido e tração multidirecional."
+            },
+            {
+                id: 20,
+                name: "Enixe Summit Air",
+                category: "volei",
+                oldPrice: 549.90,
+                price: 499.90,
+                rating: 4.9,
+                isNew: true,
+                badge: "Promoção",
+                image: "Imagem/enixesummitair.webp",
+                sizes:  ["40", "41", "42", "43", "44" ],
+                description: "Cabedal ultra-respirável e leveza para movimentação ágil durante toda a partida sem fadiga."
+            },
+            {
+                id: 21,
+                name: "Enixe Summit Líbero",
+                category: "volei",
+                price: 399.90,
+                rating: 4.8,
+                isNew: true,
+                badge: "Oficial",
+                image: "Imagem/enixesummitlibero.webp",
+                sizes:  ["40", "41", "42", "43", "44" ],
+                description: "Perfil baixo, extremo grip multidirecional para deslocamentos laterais rápidos, mergulhos e mudanças bruscas de direção."
+            },
+            {
+                id: 22,
+                name: "Enixe Summit Spike",
+                category: "volei",
+                price: 449.90,
+                rating: 4.7,
+                isNew: true,
+                badge: "Oficial",
+                image: "Imagem/enixesummitspike.webp",
+                sizes:  ["40", "41", "42", "43", "44" ],
+                description: "Máximo retorno de energia para saltos verticais altos e placa de estabilidade para aterrissagens de impacto."
+            },
+            {
+                id: 23,
+                name: "Enixe Summit Pro Match",
+                category: "volei",
+                price: 649.90,
+                rating: 4.7,
+                isNew: true,
+                badge: "Oficial",
+                image: "Imagem/enixesummitpromatch.webp",
+                sizes:  ["Tamanho Único"],
+                description: "Bola de microfibra composta com painéis aerodinâmicos e toque macio para competições indoor."
+            },
+
+        ];
+
+        // STATE MANAGEMENT
+        let cart = [];
+        let wishlist = [];
+        let activeCategory = 'todos';
+        let appliedCoupon = null;
+        let maxPrice = 1500;
+        
+        // REWARDS PROGRAM STATE
+        let isLoggedIn = false;
+        let userPoints = 2450; // Mock balance based on recycling history
+        let isPointsApplied = false;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            startAnnouncementCarousel();
+            updateCartUI(); // Ensure discount row logic runs on load
+        });
+
+        // AUTH & REWARDS LOGIC
+        function toggleAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.toggle('hidden');
+            
+            if (isLoggedIn) {
+                document.getElementById('loginState').classList.add('hidden');
+                document.getElementById('accountState').classList.remove('hidden');
+            } else {
+                document.getElementById('loginState').classList.remove('hidden');
+                document.getElementById('accountState').classList.add('hidden');
+            }
+        }
+
+        // Mask CPF input dynamically (000.000.000-00)
+        function maskCPF(input) {
+            let v = input.value.replace(/\D/g,"");
+            v = v.replace(/(\d{3})(\d)/,"$1.$2");
+            v = v.replace(/(\d{3})(\d)/,"$1.$2");
+            v = v.replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+            input.value = v;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const cpf = document.getElementById('cpfInput').value;
+            if (cpf.length === 14) {
+                isLoggedIn = true;
+                
+                // Show badge on account icon
+                document.getElementById('userPointsBadge').classList.remove('hidden');
+                
+                // Show points section in checkout
+                document.getElementById('pointsCheckoutSection').classList.remove('hidden');
+                
+                toggleAuthModal(); // Close and reopen to show account state
+                setTimeout(() => toggleAuthModal(), 100); 
+            } else {
+                alert('Por favor, insira um CPF válido.');
+            }
+        }
+
+        function handleLogout() {
+            isLoggedIn = false;
+            isPointsApplied = false;
+            document.getElementById('cpfInput').value = '';
+            
+            // Hide badge and checkout section
+            document.getElementById('userPointsBadge').classList.add('hidden');
+            document.getElementById('pointsCheckoutSection').classList.add('hidden');
+            
+            // Reset discount button text
+            const btn = document.getElementById('btnApplyPoints');
+            btn.innerText = "Usar Máx";
+            btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            
+            updateCartUI();
+            toggleAuthModal();
+        }
+
+        function applyPointsDiscount() {
+            const btn = document.getElementById('btnApplyPoints');
+            
+            if (isPointsApplied) {
+                // Remove points
+                isPointsApplied = false;
+                btn.innerText = "Usar Máx";
+                btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            } else {
+                // Apply points (100 Pts = R$ 1.00) -> 2450 pts = R$ 24.50
+                isPointsApplied = true;
+                btn.innerText = "Remover";
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+                btn.classList.add('bg-slate-400', 'hover:bg-slate-500');
+            }
+            updateCartUI();
+        }
+
+        // RENDER PRODUCTS GRID
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            const noFound = document.getElementById('noProductsFound');
+            const countElem = document.getElementById('productCount');
+
+            // Apply price filter
+            const filteredItems = items.filter(p => p.price <= maxPrice);
+
+            countElem.innerText = filteredItems.length;
+
+            if (filteredItems.length === 0) {
+                grid.innerHTML = '';
+                noFound.classList.remove('hidden');
+                return;
+            } else {
+                noFound.classList.add('hidden');
+            }
+
+            grid.innerHTML = filteredItems.map(product => {
+                const isLiked = wishlist.includes(product.id);
+                return `
+                    <div class="bg-white rounded-3xl p-4 border border-slate-100 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                        <div class="relative overflow-hidden rounded-2xl bg-slate-50 mb-4">
+                            
+                            <!-- Badges -->
+                            <div class="absolute top-3 left-3 z-10 flex flex-col gap-1">
+                                ${product.badge ? `<span class="bg-black text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs">${product.badge}</span>` : ''}
+                                ${product.isNew ? `<span class="bg-slate-200 text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-xs">Novo</span>` : ''}
+                            </div>
+
+                            <!-- Wishlist Toggle -->
+                            <button onclick="toggleWishlist(${product.id})" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 text-slate-700 hover:text-black flex items-center justify-center shadow-xs transition-transform active:scale-90">
+                                <i class="${isLiked ? 'fa-solid text-red-500' : 'fa-regular'} fa-heart text-sm"></i>
+                            </button>
+
+                            <!-- Image -->
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Quick View Hover Overlay Button -->
+                            <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <button onclick="openProductModal(${product.id})" class="px-5 py-2.5 bg-white text-black font-bold text-xs uppercase rounded-full shadow-lg hover:bg-black hover:text-white transition-colors transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                    Espiar Produto
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card Info -->
+                        <div class="space-y-3 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between text-xs mb-1">
+                                    <span class="uppercase tracking-wider font-extrabold text-slate-500">${product.category}</span>
+                                    <span class="flex items-center gap-1 text-amber-500 font-bold">
+                                        <i class="fa-solid fa-star text-[10px]"></i> ${product.rating}
+                                    </span>
+                                </div>
+                                <h3 class="font-bold text-sm uppercase text-black hover:text-slate-600 cursor-pointer transition-colors" onclick="openProductModal(${product.id})">
+                                    ${product.name}
+                                </h3>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <div>
+                                    ${product.oldPrice ? `<span class="text-[11px] text-slate-400 line-through block">R$ ${product.oldPrice.toFixed(2).replace('.', ',')}</span>` : ''}
+                                    <span class="text-lg font-black text-black">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+                                </div>
+                                <button onclick="addToCart(${product.id})" class="p-3 bg-black hover:bg-slate-800 text-white rounded-full shadow-xs transition-all active:scale-95 flex items-center justify-center" title="Adicionar ao Carrinho">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // CATEGORY FILTER TABS LOGIC
+        function filterCategory(category) {
+            activeCategory = category;
+            
+            document.querySelectorAll('.cat-tab-text').forEach(tab => {
+                if (tab.dataset.category === category) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            if (category === 'todos') {
+                renderProducts(products);
+            } else if (category === 'lancamentos') {
+                renderProducts(products.filter(p => p.isNew));
+            } else {
+                renderProducts(products.filter(p => p.category === category));
+            }
+            scrollToProducts();
+        }
+
+        // SEARCH FILTER WITH AUTO SCROLL TO TOP OF PRODUCTS
+        function handleSearch(inputId = 'searchInput') {
+            const query = document.getElementById(inputId).value.toLowerCase().trim();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+
+            // Auto-scroll to products catalog section so results are immediately visible
+            if (query.length > 0) {
+                scrollToProducts();
+            }
+        }
+
+        // PRICE FILTER WITH AUTO SCROLL
+        function handlePriceFilter() {
+            const val = document.getElementById('priceRange').value;
+            maxPrice = parseFloat(val);
+            document.getElementById('priceValue').innerText = `R$ ${maxPrice.toFixed(2).replace('.', ',')}`;
+            filterCategory(activeCategory);
+        }
+
+        function resetFilters() {
+            document.getElementById('priceRange').value = 1500;
+            maxPrice = 1500;
+            document.getElementById('priceValue').innerText = `R$ 1.500,00`;
+            if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+            if (document.getElementById('mobileSearchInput')) document.getElementById('mobileSearchInput').value = '';
+            filterCategory('todos');
+        }
+
+        // QUICK VIEW MODAL
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div>
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-72 object-cover rounded-2xl bg-slate-50">
+                </div>
+                <div class="space-y-4">
+                    <span class="text-xs font-extrabold uppercase text-slate-400 tracking-widest">${product.category}</span>
+                    <h2 class="text-2xl font-black uppercase text-black">${product.name}</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">${product.description}</p>
+                    
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-2">Tamanho:</label>
+                        <div class="flex flex-wrap gap-2">
+                            ${product.sizes.map((s, idx) => `
+                                <button onclick="selectSize(this)" class="size-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${idx === 0 ? 'bg-black text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${s}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <div>
+                            ${product.oldPrice ? `<span class="text-xs text-slate-400 line-through block">R$ ${product.oldPrice.toFixed(2).replace('.', ',')}</span>` : ''}
+                            <span class="text-2xl font-black text-black">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                        <button onclick="addToCart(${product.id}); closeProductModal()" class="px-6 py-3.5 bg-black hover:bg-slate-800 text-white font-bold text-xs uppercase rounded-full shadow-md transition-all">
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function selectSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.className = "size-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            btn.className = "size-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-black text-white";
+        }
+
+        // SHOPPING CART DRAWER
+        function toggleCartDrawer() {
+            const panel = document.getElementById('cartPanel');
+            const backdrop = document.getElementById('cartBackdrop');
+            const drawer = document.getElementById('cartDrawer');
+
+            const isOpen = !panel.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                panel.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+            } else {
+                drawer.classList.remove('pointer-events-none');
+                panel.classList.remove('translate-x-full');
+                backdrop.classList.remove('opacity-0');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1, selectedSize: product.sizes[0] });
+            }
+
+            updateCartUI();
+            toggleCartDrawer();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((acc, i) => acc + i.quantity, 0);
+            document.getElementById('cartBadge').innerText = totalCount;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 space-y-3">
+                        <i class="fa-solid fa-cart-shopping text-4xl"></i>
+                        <p class="text-xs">Seu carrinho está vazio.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 p-3 bg-slate-50 rounded-2xl items-center">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl bg-white">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-xs uppercase text-black line-clamp-1">${item.name}</h4>
+                            <span class="text-[10px] text-slate-400 uppercase">Tam: ${item.selectedSize}</span>
+                            <div class="text-sm font-black text-black mt-1">R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}</div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white rounded-xl p-1.5 shadow-xs">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 text-xs text-slate-500 hover:text-black font-bold">-</button>
+                            <span class="text-xs font-bold px-1 text-black">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 text-xs text-slate-500 hover:text-black font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((acc, i) => acc + (i.price * i.quantity), 0);
+            
+            // Calculate Discounts
+            let couponDiscount = appliedCoupon === 'ENIXE10' ? subtotal * 0.10 : 0;
+            let pointsDiscount = isPointsApplied ? (userPoints / 100) : 0; // 100 pts = R$ 1.00
+            
+            let totalDiscount = couponDiscount + pointsDiscount;
+            
+            // Ensure discount doesn't exceed subtotal
+            if (totalDiscount > subtotal) {
+                totalDiscount = subtotal;
+            }
+            
+            const total = Math.max(0, subtotal - totalDiscount);
+
+            // Update UI
+            document.getElementById('cartSubtotal').innerText = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+            
+            const discountRow = document.getElementById('discountRow');
+            if (totalDiscount > 0) {
+                discountRow.style.display = "flex";
+                document.getElementById('cartDiscount').innerText = `- R$ ${totalDiscount.toFixed(2).replace('.', ',')}`;
+            } else {
+                discountRow.style.display = "none";
+            }
+            
+            document.getElementById('cartTotal').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
+
+        // COUPON SYSTEM
+        function applyCoupon() {
+            const input = document.getElementById('couponInput').value.trim().toUpperCase();
+            const status = document.getElementById('couponStatus');
+
+            if (input === 'ENIXE10') {
+                appliedCoupon = 'ENIXE10';
+                status.innerText = '✓ Cupom de 10% OFF aplicado!';
+                status.className = 'text-[11px] font-bold text-emerald-600 block';
+            } else {
+                appliedCoupon = null;
+                status.innerText = '✕ Cupom inválido. Use ENIXE10';
+                status.className = 'text-[11px] font-bold text-red-500 block';
+            }
+
+            updateCartUI();
+        }
+
+        // WISHLIST SYSTEM
+        function toggleWishlist(productId) {
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+            } else {
+                wishlist.push(productId);
+            }
+
+            document.getElementById('wishlistCount').innerText = wishlist.length;
+            filterCategory(activeCategory);
+            updateWishlistModal();
+        }
+
+        function toggleWishlistModal() {
+            document.getElementById('wishlistModal').classList.toggle('hidden');
+            updateWishlistModal();
+        }
+
+        function updateWishlistModal() {
+            const container = document.getElementById('wishlistContainer');
+            if (wishlist.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Sua lista de desejos está vazia.</p>`;
+                return;
+            }
+
+            const items = products.filter(p => wishlist.includes(p.id));
+            container.innerHTML = items.map(p => `
+                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-2xl">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" class="w-12 h-12 object-cover rounded-xl bg-white">
+                        <div>
+                            <h5 class="text-xs font-bold uppercase text-black">${p.name}</h5>
+                            <span class="text-xs text-black font-black">R$ ${p.price.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                    </div>
+                    <button onclick="addToCart(${p.id}); toggleWishlistModal()" class="px-3.5 py-1.5 bg-black text-white font-bold text-xs rounded-full uppercase shadow-xs">Adicionar</button>
+                </div>
+            `).join('');
+        }
+
+        // CHECKOUT SIMULATOR
+        function checkoutSimulator() {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            cart = [];
+            appliedCoupon = null;
+            
+            // Deduct points if applied
+            if (isPointsApplied) {
+                userPoints = 0; 
+                isPointsApplied = false;
+                document.getElementById('availablePointsCheckout').innerText = "0 Pts disponíveis";
+                const btn = document.getElementById('btnApplyPoints');
+                btn.innerText = "Usar Máx";
+                btn.classList.remove('bg-slate-400', 'hover:bg-slate-500');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+            }
+            
+            updateCartUI();
+            toggleCartDrawer();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        // ANNOUNCEMENT CAROUSEL
+        function startAnnouncementCarousel() {
+            const announcements = [
+                "⚡ Frete Grátis em compras acima de R$ 299,00 para todo o Brasil",
+                "🔥 10% OFF na primeira compra utilizando o cupom ENIXE10",
+                "💳 Parcele suas compras em até 10x sem juros no cartão de crédito"
+            ];
+            let idx = 0;
+            const textElem = document.getElementById('announcementText');
+
+            setInterval(() => {
+                idx = (idx + 1) % announcements.length;
+                textElem.style.opacity = '0';
+                setTimeout(() => {
+                    textElem.innerText = announcements[idx];
+                    textElem.style.opacity = '1';
+                }, 300);
+            }, 4000);
+        }
+
+        // HELPERS
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('hidden');
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
